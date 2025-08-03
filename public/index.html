@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coaching Institute Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>🎓 Coaching Institute</h1>
+                <p>Professional Management System - FIXED COMPLETE VERSION</p>
+            </div>
+            <div class="login-buttons">
+                <button class="btn btn--primary btn--full-width" onclick="showLogin('admin')">
+                    👨‍💼 Login as Admin
+                </button>
+                <button class="btn btn--secondary btn--full-width" onclick="showLogin('member')">
+                    👨‍🎓 Login as Member
+                </button>
+            </div>
+            <div class="login-footer">
+                <a href="#" onclick="showCreateAccount()">Create New Account</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm" class="page">
+        <div class="login-container">
+            <div class="login-header">
+                <button class="btn-back" onclick="showMainLogin()">←</button>
+                <h2 id="loginTitle">Admin Login</h2>
+            </div>
+            <form id="loginFormElement" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label" for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Account Page -->
+    <div id="createAccountPage" class="page">
+        <div class="login-container">
+            <div class="login-header">
+                <button class="btn-back" onclick="showMainLogin()">←</button>
+                <h2>Create Account</h2>
+            </div>
+            <div class="account-type-selector">
+                <button class="btn btn--outline" id="adminTypeBtn" onclick="selectAccountType('admin')">Admin</button>
+                <button class="btn btn--outline" id="memberTypeBtn" onclick="selectAccountType('member')">Member</button>
+            </div>
+            <form id="createAccountForm" onsubmit="handleCreateAccount(event)">
+                <div class="form-group">
+                    <label class="form-label" for="newUsername">Username</label>
+                    <input type="text" id="newUsername" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="newPassword">Password</label>
+                    <input type="password" id="newPassword" class="form-control" required>
+                </div>
+                <div id="memberFields" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email</label>
+                        <input type="email" id="email" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Phone</label>
+                        <input type="tel" id="phone" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="dateOfJoining">Date of Joining</label>
+                        <input type="date" id="dateOfJoining" class="form-control">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="page">
+        <div class="dashboard-container">
+            <div class="top-bar">
+                <div class="profile-section">
+                    <img id="adminProfilePic" class="profile-pic" src="https://via.placeholder.com/50" alt="Admin">
+                    <span id="adminUsername">Admin</span>
+                </div>
+                <div class="nav-tabs">
+                    <button class="nav-tab active" onclick="showAdminSection('dashboard')">📊 Dashboard</button>
+                    <button class="nav-tab" onclick="showAdminSection('batches')">🎓 Batches</button>
+                    <button class="nav-tab" onclick="showAdminSection('members')">👥 Members</button>
+                    <button class="nav-tab" onclick="showAdminSection('attendance')">📅 Attendance</button>
+                    <button class="nav-tab" onclick="showAdminSection('fees')">💰 Fees</button>
+                    <button class="nav-tab" onclick="showAdminSection('chats')">💬 Chats</button>
+                </div>
+                <div class="menu-section">
+                    <button class="btn btn--secondary" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <div id="adminContent" class="content">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Member Dashboard -->
+    <div id="memberDashboard" class="page">
+        <div class="dashboard-container">
+            <div class="top-bar">
+                <div class="profile-section">
+                    <img id="memberProfilePic" class="profile-pic" src="https://via.placeholder.com/50" alt="Member">
+                    <span id="memberUsername">Member</span>
+                </div>
+                <div class="nav-tabs">
+                    <button class="nav-tab active" onclick="showMemberSection('dashboard')">🏠 Home</button>
+                    <button class="nav-tab" onclick="showMemberSection('batches')">🎓 Batches</button>
+                    <button class="nav-tab" onclick="showMemberSection('profile')">👤 Profile</button>
+                    <button class="nav-tab" onclick="showMemberSection('chats')">💬 Chats</button>
+                </div>
+                <div class="menu-section">
+                    <button class="btn btn--secondary" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <div id="memberContent" class="content">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Modal -->
+    <div id="chatModal" class="modal">
+        <div class="modal-overlay" onclick="closeChatModal()"></div>
+        <div class="modal-content chat-container">
+            <div class="chat-header">
+                <h3 id="chatTitle">💬 Chat</h3>
+                <button class="btn-close" onclick="closeChatModal()">&times;</button>
+            </div>
+            <div id="chatMessages" class="chat-messages">
+                <div class="loading-message">Loading messages...</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="messageInput" placeholder="Type a message..." onkeypress="handleMessageKeyPress(event)">
+                <button onclick="sendMessage()" class="send-btn">📤 Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Member Profile Modal -->
+    <div id="memberProfileModal" class="modal">
+        <div class="modal-overlay" onclick="closeMemberProfileModal()"></div>
+        <div class="modal-content member-profile-container">
+            <div class="modal-header">
+                <h3 id="memberProfileTitle">👤 Member Profile</h3>
+                <button class="btn-close" onclick="closeMemberProfileModal()">&times;</button>
+            </div>
+            <div id="memberProfileContent" class="member-profile-content"></div>
+        </div>
+    </div>
+
+    <!-- Attendance Modal -->
+    <div id="attendanceModal" class="modal">
+        <div class="modal-overlay" onclick="closeAttendanceModal()"></div>
+        <div class="modal-content attendance-container">
+            <div class="modal-header">
+                <h3 id="attendanceTitle">📅 Take Attendance</h3>
+                <div class="calendar-nav">
+                    <button onclick="changeAttendanceMonth(-1)">‹</button>
+                    <span id="attendanceMonthYear"></span>
+                    <button onclick="changeAttendanceMonth(1)">›</button>
+                </div>
+                <button class="btn-close" onclick="closeAttendanceModal()">&times;</button>
+            </div>
+            <div id="attendanceCalendar" class="attendance-calendar"></div>
+            <div class="attendance-legend">
+                <span class="legend-item"><div class="legend-color present"></div>Present</span>
+                <span class="legend-item"><div class="legend-color absent"></div>Absent</span>
+                <span class="legend-item"><div class="legend-color not-marked"></div>Not Marked</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fee Management Modal -->
+    <div id="feeModal" class="modal">
+        <div class="modal-overlay" onclick="closeFeeModal()"></div>
+        <div class="modal-content fee-container">
+            <div class="modal-header">
+                <h3 id="feeTitle">💰 Manage Fees</h3>
+                <button class="btn-close" onclick="closeFeeModal()">&times;</button>
+            </div>
+            <div id="feeMatrix" class="fee-matrix-table"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

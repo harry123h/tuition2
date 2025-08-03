@@ -1,0 +1,32 @@
+[
+  {
+    "id": "admin1",
+    "username": "admin",
+    "password": "admin123",
+    "type": "admin",
+    "profilePic": "https://via.placeholder.com/50",
+    "email": "admin@coaching.com",
+    "createdAt": "2025-08-03T12:26:12.693Z"
+  },
+  {
+    "id": "member_1754224053990_0ya3syv42",
+    "username": "hello",
+    "password": "123456",
+    "type": "member",
+    "profilePic": "https://via.placeholder.com/50",
+    "createdAt": "2025-08-03T12:27:33.990Z",
+    "email": "sciencebytes7055@gmail.com",
+    "phone": "70556 89158",
+    "dateOfJoining": "2025-08-03",
+    "batchId": null
+  },
+  {
+    "id": "admin_1754224108731_ztm3y93am",
+    "username": "harry",
+    "password": "123456",
+    "type": "admin",
+    "profilePic": "https://via.placeholder.com/50",
+    "createdAt": "2025-08-03T12:28:28.731Z",
+    "email": "harry@coaching.com"
+  }
+]
